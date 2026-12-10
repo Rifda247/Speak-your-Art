@@ -1,0 +1,318 @@
+/* ==========================================================================
+   Speak Your Art — responsive layouts
+   Each breakpoint is a deliberate re-composition, not a shrink.
+     ≥ 1600  large desktop
+     1025–1599 desktop / laptop (base styles in sections.css)
+     769–1024 tablet
+     481–768  mobile
+     ≤ 480    small mobile
+   ========================================================================== */
+
+/* ---------- Large desktop ---------- */
+@media (min-width: 1600px) {
+  /* keep content on a comfortable measure; extra width becomes margin */
+  :root {
+    --gutter: max(6.5rem, calc((100vw - 1640px) / 2));
+  }
+  .hero__lede {
+    font-size: 2.3rem;
+  }
+  .hero__text {
+    font-size: 1.05rem;
+  }
+}
+
+/* ---------- Tablet and below: switch to the mobile navigation ---------- */
+@media (max-width: 1024px) {
+  :root {
+    --nav-h: 76px;
+  }
+  .nav__links {
+    display: none;
+  }
+  .nav__toggle {
+    display: block;
+  }
+  .nav__logo img {
+    height: 46px;
+  }
+  .nav--solid .nav__bar {
+    height: 66px;
+  }
+  .nav--solid .nav__logo img {
+    height: 40px;
+  }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+  /* Hero: photo takes the right half, headline overlaps, copy sits below full width */
+  .hero {
+    grid-template-rows: minmax(0, auto) auto;
+    min-height: auto;
+  }
+  .hero__media {
+    grid-column: 6 / -1;
+    grid-row: 1;
+    min-height: 62svh;
+    border-bottom-left-radius: clamp(160px, 34vw, 320px);
+  }
+  .hero__title {
+    grid-column: 1 / 9;
+    padding-top: 4rem;
+    font-size: clamp(3.4rem, 13vw, 8.5rem);
+  }
+  .hero__band {
+    grid-row: 2;
+  }
+  .hero__copy {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding-right: var(--gutter);
+  }
+  .hero__lede {
+    max-width: 40ch;
+  }
+  .hero__text {
+    max-width: 62ch;
+  }
+  .hero__brand {
+    display: none;
+  }
+
+  /* About */
+  .about__media {
+    grid-column: 1 / 6;
+  }
+  .about__body {
+    grid-column: 6 / -1;
+    padding-top: 0;
+  }
+
+  /* Competition */
+  .competition__head {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+  .competition__media {
+    grid-column: 1 / -1;
+  }
+  .competition__first {
+    grid-column: 3 / -1;
+    margin-top: -3.5rem;
+    margin-bottom: 0;
+    align-self: start;
+  }
+  .competition__stage {
+    align-items: start;
+  }
+  .competition__first {
+    grid-row: 2;
+  }
+  .competition__details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .submission {
+    grid-column: 1 / -1;
+  }
+
+  /* How it works */
+  .how__grid {
+    grid-template-columns: 1fr;
+  }
+  .how__head {
+    position: static;
+  }
+
+  /* Contact */
+  .contact__intro {
+    grid-column: 1 / -1;
+  }
+  .form {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+  /* Hero: stacked. Photo first, headline overlapping its curve, copy panel last */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    padding-top: 0;
+  }
+  .hero__band {
+    display: none;
+  }
+  .hero__media {
+    width: 100%;
+    height: min(66svh, 560px);
+    min-height: 380px;
+    margin-top: 0;
+    border-bottom-left-radius: 46vw;
+  }
+  .hero__media img {
+    object-position: 50% 30%;
+  }
+  .hero__title {
+    align-self: stretch;
+    margin-top: -4.6rem;
+    padding: 0 var(--gutter) 1.8rem;
+    font-size: clamp(3rem, 18.6vw, 8rem);
+  }
+  .hero__copy {
+    background: var(--cream);
+    padding: 2.2rem var(--gutter) 3rem;
+  }
+  .hero__actions .btn {
+    flex: 1 1 14rem;
+  }
+
+  /* About */
+  .about__grid {
+    display: block;
+  }
+  .about__media {
+    width: min(78%, 360px);
+    margin: 0 0 3.5rem;
+  }
+  .about__pillars {
+    grid-template-columns: 1fr;
+    margin-top: 3.5rem;
+  }
+  .pillar,
+  .pillar:first-child {
+    padding: 1.6rem 0 1.8rem;
+  }
+  .pillar + .pillar {
+    border-left: 0;
+    border-top: 1px solid var(--line-dark);
+  }
+
+  /* Competition */
+  .competition__first {
+    grid-column: 1 / -1;
+    margin-top: -2rem;
+    margin-inline: 1rem 0;
+  }
+  .competition__media::before {
+    transform: translate(-0.7rem, 0.7rem);
+  }
+  .competition__details {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  /* Judges: horizontal snap row so the three arches stay legible */
+  .judges__row {
+    display: flex;
+    gap: 1rem;
+    max-width: none;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 0 var(--gutter) 0.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .judges__row::-webkit-scrollbar {
+    display: none;
+  }
+  .judge {
+    flex: 0 0 62%;
+    scroll-snap-align: center;
+  }
+  .judge:nth-child(2) {
+    margin-top: 0;
+  }
+
+  /* Contact */
+  .form {
+    padding: 1.4rem;
+  }
+  .form .btn {
+    justify-self: stretch;
+  }
+
+  /* Footer */
+  .footer__grid {
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
+  }
+}
+
+/* ---------- Small mobile ---------- */
+@media (max-width: 480px) {
+  :root {
+    --nav-h: 68px;
+    --gutter: 1.25rem;
+  }
+  .nav__logo img {
+    height: 40px;
+  }
+  .nav--solid .nav__logo img {
+    height: 36px;
+  }
+  .hero__media {
+    height: 58svh;
+    min-height: 340px;
+  }
+  .hero__title {
+    margin-top: -3.8rem;
+    font-size: 18.4vw;
+  }
+  .hero__lede {
+    font-size: 1.5rem;
+  }
+  .hero__actions {
+    flex-direction: column;
+  }
+  .hero__actions .btn {
+    width: 100%;
+  }
+  .about__media {
+    width: 86%;
+  }
+  .judge {
+    flex-basis: 74%;
+  }
+  .step {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+  .step__num {
+    font-size: 3rem;
+  }
+  .footer__nav ul {
+    grid-template-columns: 1fr;
+  }
+  .overview__row {
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+  .overview__row dd {
+    text-align: left;
+  }
+}
+
+/* Very small screens (≤ 360px) */
+@media (max-width: 360px) {
+  .section-title {
+    font-size: 2rem;
+  }
+  .contact .section-title {
+    font-size: 1.85rem;
+  }
+  .btn {
+    padding-inline: 1.2rem;
+  }
+}
+
+/* Short, wide screens (landscape phones): keep the hero from overflowing */
+@media (max-height: 520px) and (orientation: landscape) and (min-width: 769px) {
+  .hero {
+    min-height: auto;
+  }
+  .hero__title {
+    font-size: clamp(3rem, 9vw, 6rem);
+  }
+}
